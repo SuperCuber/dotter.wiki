@@ -1,7 +1,7 @@
 Welcome to the Dotter wiki!
 
 # Navigation
-* [[FAQ|faq]]
-* [[Setup & Configuration|setup]]
-* [[Templating and Caching|templating]]
-* [[Miscellaneous information|misc]]
+* [[FAQ]]
+* [[Setup & Configuration|Setup-and-Configuration]]
+* [[Templating and Caching|Templating-and-Caching]]
+* [[Miscellaneous information|Miscellaneous-information]]
