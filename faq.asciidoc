@@ -1,0 +1,7 @@
+FAQ
+===
+:toc:
+:numbered:
+
+## Why should I use Dotter over GNU Stow?
+TODO
