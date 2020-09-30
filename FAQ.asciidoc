@@ -35,3 +35,11 @@ If you wanted to use the same dotfile repository for your Linux and Windows mach
 However with Dotter, you can **override** vimrc's target location in your `local.toml` and then deploy the files without any problem.
 
 Read more about configuration link:../Setup-and-Configuration[here].
+
+## My templated files are not updating! Why?
+Files that use the templating feature are **not symlinked** to their destination - they cannot be, since their pre-templated contents differ from the target file's contents.
+Therefore, they must be *copied* there.
+
+That means that if you want to edit your source file, you need to run Dotter again in order for it to update the target file.
+
+When you choose to make a certain file a template, you are making a trade-off - you get the benefits of a templated file, but you lose the benefits of a symlinked file.
