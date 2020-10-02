@@ -10,6 +10,7 @@
 - When installing, I recommend downloading the binaries (windows and linux) into the root of your repository.\
   That way, wherever your dotfiles are, Dotter also is.
 - On Linux, make sure `dotter` has execute permissions with `chmod +x dotter`, then you can run it with `./dotter`
+- **To get a starter configuration after your files are in the repository, use `dotter init`**
 
 # Configuration
 
