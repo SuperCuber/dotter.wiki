@@ -105,5 +105,37 @@ font_size = 18
 For the initial configuration, you might want to have a single `always` package that contains just a `files` section, then select it in `local.toml`.
 You can always break it up into smaller packages later!
 
-For an example of a repository that uses dotter, check out [my dotfiles](https://github.com/SuperCuber/dotfiles). The folder of interest is `dotter_settings`.
+## Complex target
+Dotter also supports configuring targets of files using this syntax:
+```toml
+[zsh.files]
+zshrc = { target = "~/.zshrc", type = "symbolic" }
+zprofile = { target = "~/.zshrc", type = "template" }
+```
+Use this to override Dotter's default detection behavior, where it checks whether the file contains `{{` to see if it's a template or a symlink.
 
+When `type = "template"`, Dotter also supports additional arguments:
+```toml
+[zsh.files]
+zprofile = { target = "~/.zshrc", type = "template", append = "text to append", prepend = "text to prepend" }
+```
+This can be useful in certain cases in `local.toml`.
+
+An alternative syntax for this is:
+```toml
+[zsh.files.zprofile]
+target = "~/.zshrc"
+type = "template"
+append = """
+I can use
+multiline text
+here!
+"""
+```
+TOML actually sees those two as equivalent, the difference is purely cosmetic.
+
+# Example
+
+For an example of a repository that uses Dotter, check out [my dotfiles](https://github.com/SuperCuber/dotfiles). The folder of interest is `dotter_settings`.
+
+If you want your repository to be mentioned here, feel free to open an issue :)
