@@ -43,3 +43,12 @@ Therefore, they must be *copied* there.
 That means that if you want to edit your source file, you need to run Dotter again in order for it to update the target file.
 
 When you choose to make a certain file a template, you are making a trade-off - you get the benefits of a templated file, but you lose the benefits of a symlinked file.
+
+**Template's benefits:**
+
+* Ability to use all of the templating features - substitution, logic, helpers, complex target actions
+* If applications modify the file, you are notified next time Dotter runs - with symlinks, it's silently updated in the repository
+
+**Symlink's benefits:**
+
+* Automatic updating - for example, it's possible to use a GUI application to modify the configuration and have it update in the repository.
