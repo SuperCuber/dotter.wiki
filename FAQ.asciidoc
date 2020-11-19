@@ -47,8 +47,12 @@ When you choose to make a certain file a template, you are making a trade-off - 
 **Template's benefits:**
 
 * Ability to use all of the templating features - substitution, logic, helpers, complex target actions
-* If applications modify the file, you are notified next time Dotter runs - with symlinks, it's silently updated in the repository
+* If applications modify the target file, you are notified next time Dotter runs - with symlinks, it's silently updated in the repository
 
 **Symlink's benefits:**
 
 * Automatic updating - for example, it's possible to use a GUI application to modify the configuration and have it update in the repository.
+
+### `dotter watch`
+Running `dotter watch` will make it run continuously and wait for changes in the repository, deploying when they happen.
+This is helpful to mitigate the disadvantage of templates - it will update them instantly when you modify them, making them "feel" like symlinks (at least in the source -> target direction).
