@@ -4,9 +4,8 @@
   - Create a new git repo (I suggest placing it in `~/.dotfiles`)
   - Move those dotfiles to the repo. You can also change the names to make sense to you - for example a file that was at `~/.i3/config` can be renamed to simply `i3`.
   - Commit and push, you now have a dotfiles repo!
-- In your dotfiles repo, create a folder `dotter_settings` and two files: `global.toml` and `local.toml`.
+- In your dotfiles repo, create a folder `.dotter` and two files: `global.toml` and `local.toml`.
 - Add `local.toml` to your `.gitignore` - that file contains the machine-specific configuration, so there's no point uploading it.
-  - A different approach would be to have several `local.toml`s in your git repo - then select the appropriate one using the `-l` flag.
 - When installing, I recommend downloading the binaries (windows and linux) into the root of your repository.\
   That way, wherever your dotfiles are, Dotter also is.
 - On Linux, make sure `dotter` has execute permissions with `chmod +x dotter`, then you can run it with `./dotter`
@@ -74,36 +73,77 @@ As you can see, a `global.toml` contains a description of all the dotfiles that 
 
 But you don't always want all of them. Which packages are installed as well as machine-specific tweaks are configured in `local.toml`:
 ```toml
+# local.toml can "include" another file - more on this in the next section.
+includes = [".dotter/linux.toml"]
+
 # An array of the names of all packages that are selected.
 # Only the files and variables that belong to packages in this list are kept.
-
 # When writing this line, I would consult the "requires" comments left in global.toml
 # to see that I don't forget any required packages.
 packages = ["i3", "graphics"]
-
-# I need to define some machine-specific variables.
-[i3.variables]
-network_interface = "wlan0"
-screen_size = "1920x1080"
-terminal = "xfce4-terminal"
 
 # File target locations can be overridden in local.toml
 # This can be for example useful for applications which read from a diferent
 #  location depending on the platform.
 # Disabling files is possible by setting them to the special value "".
-[i3.files]
+[files]
 Xinitrc = "~/.my_Xinitrc"
 polybar = ""
 
+# I need to define some machine-specific variables.
+[variables]
+network_interface = "wlan0"
+screen_size = "1920x1080"
+terminal = "xfce4-terminal"
 # Actually, I want the font size on this screen to be a bit bigger.
 # Any variables defined in local.toml override variables in global.toml.
 # Unlike files, it's impossible to delete variables.
-[graphics.variables]
 font_size = 18
 ```
 
-For the initial configuration, you might want to have a single `always` package that contains just a `files` section, then select it in `local.toml`.
+For the initial configuration, you might want to have a single `default` package that contains just a `files` section, then select it in `local.toml`.
 You can always break it up into smaller packages later!
+
+## Included files and configuration merging
+In `local.toml`, you can specify a list of files to include. `included.toml` looks similar to a `global.toml`, but with only packages:
+```toml
+[zsh.files]
+zshrc = "~/.another_location"
+
+[zsh.variables]
+prompt_color = "#0000FF"
+```
+
+The files are loaded and merged in the following order:
+- First, all the packages from `global.toml` are loaded
+- Then, each package is merged with the included files in order
+  - The last time each key is set is the one that will win. So `included.toml` will override a file or variable set in `global.toml`
+- Then, only the packages that are in `local.toml`'s `packages` variable are kept
+- Then, all the packages are merged into one - at this point, there mustn't be any file/variable clashes between the packages
+- Then, the merged "package" is once again merged with `local.toml`'s contents - `local.toml` wins any clashes.
+
+**Why is this useful?** Say, for example, you want an OS-specific configuration - maybe a program reads a file from a different location depending on the OS. (I'll use neovim as an example)
+
+In that case, you could define `global.toml` like this:
+```toml
+[vim.files]
+# This is the location for Linux
+vimrc = "~/.config/nvim/init.vim"
+```
+`windows.toml` like this:
+```toml
+[vim.files]
+# This is the location for Windows
+vimrc = "~/AppData/Local/nvim/init.vim"
+```
+And then, on Windows you could include `windows.toml` like this:
+```toml
+includes = [".dotter/windows.toml"]
+packages = ["vim"]
+```
+This will load the default linux location, then override it with the windows location, and then only deploy the file if you've selected the package.\
+`windows.toml` could contain the windows-specific tweaks of all of your packages.\
+If you wanted some of the settings from `windows.toml` but then override the rest you could do that as well - the possibilities are limitless.
 
 ## Complex target
 Dotter also supports configuring targets of files using this syntax:
