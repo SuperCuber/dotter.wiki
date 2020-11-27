@@ -145,6 +145,12 @@ This will load the default linux location, then override it with the windows loc
 `windows.toml` could contain the windows-specific tweaks of all of your packages.\
 If you wanted some of the settings from `windows.toml` but then override the rest you could do that as well - the possibilities are limitless.
 
+## Builtin variables
+Dotter automatically defines the built-in variable `dotter`, that is a mapping including the following:
+- `dotter.packages` - a mapping between the package name and the value `true` of the selected packages, intended to be used like `{{#if dotter.packages.my_package}}` (this will evaluate to false for packages that aren't in the mapping)
+- `dotter.files` - a mapping between the source and target of each deployed file
+- **More will be added eventually - if you have an idea, please open an issue.**
+
 ## Complex target
 Dotter also supports configuring targets of files using this syntax:
 ```toml
