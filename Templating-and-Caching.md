@@ -51,7 +51,7 @@ The ones that currently exist:
 ## Templated vs Non-Templated
 As mentioned previously, Dotter differentiates between **template** source files and **non-template** source files.
 - **Template files**
-  Files which have `{{` in them are automatically detected as templates. This can be [overridden]()\
+  Files which have `{{` in them are automatically detected as templates. This can be [overridden](https://github.com/SuperCuber/dotter/wiki/Setup-and-Configuration#complex-target).\
   The file's content in the source location will obviously differ from the desired contents in the target location.\
   This means that they have to be **copied** to the target location while rendering the template.
 - **Non-template files** - Files which do not use the templating functionality.\
