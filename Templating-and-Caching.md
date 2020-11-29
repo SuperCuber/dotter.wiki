@@ -39,17 +39,24 @@ The ones I currently use will be in the [helpers folder of my dotfiles](https://
 
 Additionally, there's helpers implemented in rust.\
 The ones that currently exist:
-- `math` - used like `{{math font_size "*" 2}}`. Executed by [meval-rs](https://github.com/rekka/meval-rs#supported-expressions).
+- `math` - used like `{{math font_size "*" 2}}`.\
+  Executed by [meval-rs](https://github.com/rekka/meval-rs#supported-expressions).
+- `is_executable` - used to check whether a program is able to be executed.\
+  Use with an if statement: `{{#if (is_executable "cargo")}}`
+- `command_success` - runs the command and checks if it exited successfully.\
+  Use with an if statement: `{{#if (command_success "test 5 = 5")}}`
+- `command_output` - runs the command and inserts the output into the template.\
+  Use like so: `{{command_output "cargo --help"}}`
 
 ## Templated vs Non-Templated
 As mentioned previously, Dotter differentiates between **template** source files and **non-template** source files.
-- **Template files** - Currently, any files which have `{{` in them.\
-  The file's content in the source location will obviously differ from the desired contents in the target location.
+- **Template files**
+  Files which have `{{` in them are automatically detected as templates. This can be [overridden]()\
+  The file's content in the source location will obviously differ from the desired contents in the target location.\
   This means that they have to be **copied** to the target location while rendering the template.
 - **Non-template files** - Files which do not use the templating functionality.\
-  The file's content in the source location will be the same as the target location,
-  which means they can be **symbolically linked**. This has the advantage that by modifying the target location,
-  you're automatically syncing the changes to the source location in your repository.
+  The file's content in the source location will be the same as the target location, which means they can be **symbolically linked**.\
+  This has the advantage that by modifying the target location, you're automatically syncing the changes to the source location in your repository.
 
 ## Caching
 Dotter uses a **cache** to detect differences between the current configuration and the state on disk.\
