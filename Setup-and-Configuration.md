@@ -183,6 +183,6 @@ TOML actually sees those two as equivalent, the difference is purely cosmetic.
 
 # Example
 
-For an example of a repository that uses Dotter, check out [my dotfiles](https://github.com/SuperCuber/dotfiles). The folder of interest is `dotter_settings`.
+For an example of a repository that uses Dotter, check out [my dotfiles](https://github.com/SuperCuber/dotfiles). The folder of interest is `.dotter`.
 
 If you want your repository to be mentioned here, feel free to open an issue :)
