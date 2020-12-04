@@ -24,7 +24,7 @@ Then select those packages in his `local.toml`, and Dotter would instantly work 
 GNU Stow is a **symlink farm manager**. +
 As such, it does not support templating, and especially doesn't support the per-machine templating that you can do using `local.toml` variable overrides.
 
-Read more about templating link:../Templating-and-Caching[here].
+Read more about templating link:Templating-and-Caching[here].
 
 ### Per-machine configuration
 Not only does Dotter allow you to change the contents of your deployed files between machines, it also allows you to change their **location**.
@@ -34,7 +34,7 @@ If you wanted to use the same dotfile repository for your Linux and Windows mach
 
 However with Dotter, you can **override** vimrc's target location in your `local.toml` and then deploy the files without any problem.
 
-Read more about configuration link:../Setup-and-Configuration[here].
+Read more about configuration link:Setup-and-Configuration[here].
 
 ## My templated files are not updating! Why?
 Files that use the templating feature are **not symlinked** to their destination - they cannot be, since their pre-templated contents differ from the target file's contents.
