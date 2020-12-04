@@ -65,5 +65,7 @@ This means it will handle well situations like:
 - Accidentally editing the target location of a templated file
 - Changing a templated file to non-templated and vice versa
 
-By default, the cache state is stored in `dotter_settings/cache.toml` and `dotter_settings/cache/`
+By default, the cache state is stored in `.dotter/cache.toml` and `.dotter/cache/`
 
+## Diff
+Dotter has a `diff` feature - this will display the difference between the files before and after deploying, especially in templates.
