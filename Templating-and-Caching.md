@@ -35,7 +35,7 @@ Handlebars supports custom helpers - for example, a helper that will convert a c
 The Rust implementation of Handlebars supports custom helpers written in [rhai](https://github.com/jonathandturner/rhai) which is a scripting language.
 
 To define one yourself, add it in the optional `[helpers]` section in `global.toml` in the form of `script_name = "script_file_location"`.\
-The ones I currently use will be in the [helpers folder of my dotfiles](https://github.com/SuperCuber/dotfiles/tree/master/dotter_settings/helpers) - you can use them as examples.
+The ones I currently use will be in the [helpers folder of my dotfiles](https://github.com/SuperCuber/dotfiles/tree/master/.dotter/helpers) - you can use them as examples.
 
 Additionally, there's helpers implemented in rust.\
 The ones that currently exist:
