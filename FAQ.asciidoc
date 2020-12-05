@@ -55,6 +55,4 @@ When you choose to make a certain file a template, you are making a trade-off - 
 
 ### `dotter watch`
 Running `dotter watch` will make it run continuously and wait for changes in the repository, deploying when they happen.
-This is helpful to mitigate the disadvantage of templates - it will update them instantly when you modify them, making them "feel" like symlinks (at least in the source -> target direction).
-
-There's also `dotter watch diff` - this will continuously run `dotter diff` in a similar fashion.
+This is helpful to mitigate the disadvantage of templates - it will update them instantly when you modify them, making them "feel" like symlinks while it runs (at least in the source -> target direction).
