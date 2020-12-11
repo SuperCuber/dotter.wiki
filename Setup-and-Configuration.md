@@ -145,6 +145,13 @@ This will load the default linux location, then override it with the windows loc
 `windows.toml` could contain the windows-specific tweaks of all of your packages.\
 If you wanted some of the settings from `windows.toml` but then override the rest you could do that as well - the possibilities are limitless.
 
+### Manual patch
+When using the `-p`/`--patch` flag, standard input will be taken as an additional step on top of `local.toml`'s `[files]` and `[variables]` - use this for one-time playing with the configuration, for example
+```
+dotter -p <<<"variables.font_size = 20"
+```
+This is using bash's [here-string](https://www.gnu.org/software/bash/manual/html_node/Redirections.html#Here-Strings). Other shells have similar features allowing this as well (see also [heredoc](https://www.gnu.org/software/bash/manual/html_node/Redirections.html#Here-Documents))
+
 ## Builtin variables
 Dotter automatically defines the built-in variable `dotter`, that is a mapping including the following:
 - `dotter.packages` - a mapping between the package name and the value `true` of the selected packages, intended to be used like `{{#if dotter.packages.my_package}}` (this will evaluate to false for packages that aren't in the mapping)
