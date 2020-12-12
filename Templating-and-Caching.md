@@ -41,12 +41,14 @@ Additionally, there's helpers implemented in rust.\
 The ones that currently exist:
 - `math` - used like `{{math font_size "*" 2}}`.\
   Executed by [meval-rs](https://github.com/rekka/meval-rs#supported-expressions).
+- `include_template` - used to include the contents of another file. If the file is a template, it is also rendered.
 - `is_executable` - used to check whether a program is able to be executed.\
   Use with an if statement: `{{#if (is_executable "cargo")}}`
 - `command_success` - runs the command and checks if it exited successfully.\
   Use with an if statement: `{{#if (command_success "test 5 = 5")}}`
 - `command_output` - runs the command and inserts the output into the template.\
   Use like so: `{{command_output "cargo --help"}}`
+- All the helpers from [handlebars_misc_helpers](https://github.com/davidB/handlebars_misc_helpers)
 
 ## Templated vs Non-Templated
 As mentioned previously, Dotter differentiates between **template** source files and **non-template** source files.
