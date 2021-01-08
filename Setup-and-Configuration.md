@@ -167,6 +167,7 @@ zshrc = { target = "~/.zshrc", type = "symbolic" }
 zprofile = { target = "~/.zshrc", type = "template" }
 ```
 Use this to override Dotter's default detection behavior, where it checks whether the file contains `{{` to see if it's a template or a symlink.
+
 There is also an `owner` field - it can either be an integer for a UID or a string for a username.
 To set the owner, Dotter will use `sudo` to request elevation.
 
