@@ -56,3 +56,18 @@ When you choose to make a certain file a template, you are making a trade-off - 
 ### `dotter watch`
 Running `dotter watch` will make it run continuously and wait for changes in the repository, deploying when they happen.
 This is helpful to mitigate the disadvantage of templates - it will update them instantly when you modify them, making them "feel" like symlinks while it runs (at least in the source -> target direction).
+
+## I want to execute some commands before or after a deploy
+Dotter supports hooks - files which are executed when a certain action happens. Currently supported:
+
+* pre deploy
+* post delpoy
+* pre undeploy
+* post undeploy
+
+They are located by default in `.dotter/pre_deploy.sh`, and are optional. +
+Note that these files are rendered as a template, which means they can use all of the logic and variables that a regular templated file can. +
+Use this for example with the `dotter.packages` variable to turn on/off sections of such a script.
+
+On linux, the template is cached in `.dotter/cache/.dotter/pre_deploy.sh`, and the rendered contents are piped into `sh`. +
+On windows, the file is rendered to `.dotter/cache/.dotter/pre_deploy.bat` and then executed directly.
