@@ -49,12 +49,16 @@ prompt_color = "#00FF00"
 # I would only select it if I had i3 installed,
 # so for example, I wouldn't select it on my VPS since it has no screen.
 
-# In this package, I left comments to remind myself that it uses variables
-# from the "graphics" package, and that I need to configure certain
-# machine-specific variables if I want to use it.
+# The `depends` field means that when this package is enabled, all of the
+# depended packages will be recursively enabled as well.
+# As you can see, I also left a comment that I need to configure certain
+# machine-specific variables if I want to use this package.
 
 # Note that variables from a selected package are available to all others.
-[i3.files]  # requires "graphics"
+[i3]
+depends = ["graphics"]
+
+[i3.files]
 Xinitrc = "~/.xinitrc"
 i3 = "~/.i3/config"
 polybar = "~/.config/polybar/config"
@@ -78,12 +82,11 @@ includes = [".dotter/linux.toml"]
 
 # An array of the names of all packages that are selected.
 # Only the files and variables that belong to packages in this list are kept.
-# When writing this line, I would consult the "requires" comments left in global.toml
-# to see that I don't forget any required packages.
-packages = ["i3", "graphics"]
+# Note that in this example, the `graphics` package is automatically added as well.
+packages = ["i3"]
 
 # File target locations can be overridden in local.toml
-# This can be for example useful for applications which read from a diferent
+# This can be useful for example for applications which read from a different
 #  location depending on the platform.
 # Disabling files is possible by setting them to the special value "".
 [files]
@@ -118,7 +121,7 @@ The files are loaded and merged in the following order:
 - First, all the packages from `global.toml` are loaded
 - Then, each package is merged with the included files in order
   - The last time each key is set is the one that will win. So `included.toml` will override a file or variable set in `global.toml`
-- Then, only the packages that are in `local.toml`'s `packages` variable are kept
+- Then, only the packages that are in `local.toml`'s `packages` variable and their dependencies are kept
 - Then, all the packages are merged into one - at this point, there mustn't be any file/variable clashes between the packages
 - Then, the merged "package" is once again merged with `local.toml`'s contents - `local.toml` wins any clashes.
 
