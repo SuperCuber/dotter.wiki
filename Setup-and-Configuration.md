@@ -195,6 +195,17 @@ here!
 ```
 TOML actually sees those two as equivalent, the difference is purely cosmetic.
 
+### Condidional file
+If you want to control whether a file is included based on the result of a helper or a variable, use the `if` field, like so:
+```toml
+[zsh.files.zprofile]
+target = "~/.zshrc"
+type = "symbolic"
+if = "bash"
+# This expression is evaluated just like the argument of an {{#if}}
+if = "(eq shell 'bash')"
+```
+
 # Example
 
 For an example of a repository that uses Dotter, check out [my dotfiles](https://github.com/SuperCuber/dotfiles). The folder of interest is `.dotter`.
