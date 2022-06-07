@@ -4,4 +4,3 @@ Welcome to the Dotter wiki!
 * [[FAQ]]
 * [[Setup & Configuration|Setup-and-Configuration]]
 * [[Templating and Caching|Templating-and-Caching]]
-* [[Miscellaneous information|Miscellaneous-information]]
