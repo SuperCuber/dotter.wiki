@@ -161,6 +161,7 @@ Dotter automatically defines the built-in variable `dotter`, that is a mapping i
 - `dotter.packages` - a mapping between the package name and the value `true` of the selected packages, intended to be used like `{{#if dotter.packages.my_package}}` (this will evaluate to false for packages that aren't in the mapping)
 - `dotter.files` - a mapping between the source and target of each deployed file
 - `dotter.os` - either `windows` or `unix`, use something like `{{#if (eq dotter.os "unix")}}`
+- `dotter.current_dir` - contains the absolute path to the directory Dotter was ran from (usually the root of the repository)
 - **More will be added eventually - if you have an idea, please open an issue.**
 
 ## Complex target
