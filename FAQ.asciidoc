@@ -60,12 +60,11 @@ This is helpful to mitigate the disadvantage of templates - it will update them 
 ## I want to execute some commands before or after a deploy
 Dotter supports hooks - files which are executed when a certain action happens. Currently supported:
 
-* pre deploy
-* post delpoy
-* pre undeploy
-* post undeploy
+* Before a deploy, at `.dotter/pre_deploy.sh`
+* After a deploy, at `.dotter/post_deploy.sh`
+* Before an undeploy, at `.dotter/pre_undeploy.sh`
+* After an undeploy, at `.dotter/post_undeploy.sh`
 
-They are located by default in `.dotter/pre_deploy.sh`, and are optional. +
 Note that these files are rendered as a template, which means they can use all of the logic and variables that a regular templated file can. +
 Use this for example with the `dotter.packages` variable to turn on/off sections of such a script.
 
