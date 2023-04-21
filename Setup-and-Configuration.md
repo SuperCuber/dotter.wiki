@@ -196,7 +196,7 @@ here!
 ```
 TOML actually sees those two as equivalent, the difference is purely cosmetic.
 
-### Condidional file
+### Conditional file
 If you want to control whether a file is included based on the result of a helper or a variable, use the `if` field, like so:
 ```toml
 [zsh.files.zprofile]
