@@ -63,7 +63,7 @@ As mentioned previously, Dotter differentiates between **template** source files
 ## Caching
 Dotter uses a **cache** to detect differences between the current configuration and the state on disk.\
 This means it will handle well situations like:
-- Removing files from configuration
+- Removing files and packages from configuration
 - Accidentally editing the target location of a templated file
 - Changing a templated file to non-templated and vice versa
 
