@@ -108,6 +108,12 @@ font_size = 18
 For the initial configuration, you might want to have a single `default` package that contains just a `files` section, then select it in `local.toml`.
 You can always break it up into smaller packages later!
 
+## Hostname local toml
+If `local.toml` file is not found, Dotter will look for a file named `<hostname>.toml` using the machine's hostname. If you're not sure what file this is looking for, then:
+* Make sure there is no `local.toml`
+* Run `dotter -v`
+* Look for the message saying `local.toml not found, using SOMETHING.toml instead (based on hostname)`
+
 ## Included files and configuration merging
 In `local.toml`, you can specify a list of files to include. `included.toml` looks similar to a `global.toml`, but with only packages:
 ```toml
