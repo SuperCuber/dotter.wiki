@@ -162,6 +162,30 @@ dotter -p <<<"variables.font_size = 20"
 ```
 This is using bash's [here-string](https://www.gnu.org/software/bash/manual/html_node/Redirections.html#Here-Strings). Other shells have similar features allowing this as well (see also [heredoc](https://www.gnu.org/software/bash/manual/html_node/Redirections.html#Here-Documents))
 
+
+## Settings
+Dotter allows you to configure some global settings.
+ 
+**There is currently only one setting, but if you have an idea, please open an issue.**
+
+`default_target_type`
+options: `symbolic`, `template`, or `automatic`
+defaults to automatic
+
+Sets the default target type for any package files that don't explicity set a target type.
+
+In `global.toml`:
+```toml
+[settings]
+default_target_type = "symbolic"
+
+[nvim]
+depends = []
+
+[nvim.files]
+nvim = "~/.config/nvim" # Does not detect anymore, will always be symbolic
+```
+
 ## Builtin variables
 Dotter automatically defines the built-in variable `dotter`, that is a mapping including the following:
 - `dotter.packages` - a mapping between the package name and the value `true` of the selected packages, intended to be used like `{{#if dotter.packages.my_package}}` (this will evaluate to false for packages that aren't in the mapping)
