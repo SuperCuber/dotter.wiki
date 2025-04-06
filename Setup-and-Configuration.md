@@ -4,7 +4,10 @@
   - Create a new git repo (I suggest placing it in `~/.dotfiles`)
   - Move those dotfiles to the repo. You can also change the names to make sense to you - for example a file that was at `~/.i3/config` can be renamed to simply `i3`.
   - Commit and push, you now have a dotfiles repo!
-- In your dotfiles repo, create a folder `.dotter` and two files: `global.toml` and `local.toml`.
+- In your dotfiles repo, create a folder `.dotter` and two files: `global.toml` and `local.toml` by running the following command.
+```
+dotter init
+```
 - Add `.dotter/local.toml` to your `.gitignore` - that file contains the machine-specific configuration, so there's no point uploading it.
 - Add `.dotter/cache.toml` and `.dotter/cache` to your `.gitignore` as well
 - When installing, I recommend downloading the binaries (windows and linux) into the root of your repository.\
