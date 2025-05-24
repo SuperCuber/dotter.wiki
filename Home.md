@@ -47,22 +47,4 @@ Download from the [latest release](https://github.com/SuperCuber/dotter/releases
 
 ## Getting Started
 
-To begin using Dotter:
-
-1. `cd` into your dotfiles repository.
-
-1. Initialize your configuration:
-
-   ```bash
-   dotter init
-   ```
-
-1. Edit the generated `global.toml` and `local.toml`.
-
-1. Deploy your dotfiles:
-
-   ```bash
-   dotter
-   ```
-
-Learn more about the TOML configuration in the next section.
+Learn more in the Getting Started section.
