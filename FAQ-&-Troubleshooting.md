@@ -1,3 +1,6 @@
+## Is there an example repository I can take inspiration from?
+Of course, check [my dotfiles](https://github.com/SuperCuber/dotfiles), in particular the `.dotter` folder.
+
 ## Why should I use Dotter over GNU Stow?
 In my opinion, Dotter has several advantages over GNU Stow.
 
