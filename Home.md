@@ -25,7 +25,7 @@ Available packages:
 * `dotter-rs`: Builds the latest release from source.
 * `dotter-rs-git`: Builds the latest commit from the master branch.
 
-These packages are maintained by [[orhun](https://github.com/orhun)](https://github.com/orhun).
+These packages are maintained by [orhun](https://github.com/orhun).
 
 ### Windows (Scoop)
 
