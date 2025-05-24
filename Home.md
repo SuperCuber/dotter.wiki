@@ -1,5 +1,3 @@
-# Introduction
-
 ## What is Dotter?
 
 Dotter is a dotfile manager and templater written in Rust 🦀. It streamlines the management of configuration files (dotfiles) by providing a flexible system for deploying and templating them across different environments.
