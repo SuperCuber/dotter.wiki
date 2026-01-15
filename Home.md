@@ -47,4 +47,4 @@ Download from the [latest release](https://github.com/SuperCuber/dotter/releases
 
 ## Getting Started
 
-Learn more in the Getting Started section.
+Learn more in the [Getting-Started](https://github.com/SuperCuber/dotter/wiki/1.-Getting-Started) section.
