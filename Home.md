@@ -27,8 +27,14 @@ Available packages:
 
 These packages are maintained by [orhun](https://github.com/orhun).
 
-### Windows (Scoop)
+### Windows
 
+#### Winget
+```powershell
+winget install SuperCuber.Dotter
+```
+
+#### Scoop
 ```powershell
 scoop install dotter
 ```
